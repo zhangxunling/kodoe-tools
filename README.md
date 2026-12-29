@@ -12,6 +12,7 @@
 | [`hello`](./hello/) | 最小 Python 脚本运行示例 | Python 3 |
 | [`qiniu_api_test_script`](./qiniu_api_test_script/) | 七牛 Kodo HTTP API 测试脚本（上传、下载、RS、S3、批量） | Python 3.7+ 标准库 |
 | [`qiniu_api_test_script/java_sdk_demo`](./qiniu_api_test_script/java_sdk_demo/) | 七牛 Java SDK 对象上传、下载与资源管理 Demo | Java 8+ / Maven |
+| [`setup_lvm_mounts.sh`](./setup_lvm_mounts.sh) | 银河麒麟 V10 单机六块 SSD 的 LVM 与 XFS 挂载初始化脚本 | Bash / root |
 
 ## 快速开始
 
@@ -42,8 +43,30 @@ kodoe-tools/
 │   ├── README.md
 │   ├── java_sdk_demo/
 │   └── qiniu_*.py
+├── setup_lvm_mounts.sh        # 银河麒麟 V10 LVM / XFS 挂载初始化脚本
 └── README.md                  # 工具索引
 ```
+
+## 脚本说明
+
+### `setup_lvm_mounts.sh`
+
+用于银河麒麟高级服务器 V10 单机六块空白 SSD 的 LVM 与 XFS 初始化，创建 14 个挂载点 `/rs1`～`/rs14`。脚本默认只做预检，只有显式传入 `--apply` 才会写入磁盘和更新 `/etc/fstab`。
+
+```bash
+sudo bash setup_lvm_mounts.sh \
+  --devices /dev/sdb,/dev/sdc,/dev/sdd,/dev/sde,/dev/sdf,/dev/sdg
+```
+
+预检通过后，再追加 `--apply` 正式执行：
+
+```bash
+sudo bash setup_lvm_mounts.sh \
+  --devices /dev/sdb,/dev/sdc,/dev/sdd,/dev/sde,/dev/sdf,/dev/sdg \
+  --apply
+```
+
+执行前请确认盘序、设备无分区与文件系统签名且未挂载。`--apply` 会写入 LVM、创建 XFS 并更新 `/etc/fstab`，无法恢复原盘数据；仅用于全新数据盘。
 
 ## 新增工具
 
