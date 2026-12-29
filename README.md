@@ -10,6 +10,8 @@
 | --- | --- | --- |
 | [`ecloud-cluster-navigator`](./ecloud-cluster-navigator/) | 受认证保护的 Ecloud 集群导航与凭据管理服务 | Python 3 标准库 |
 | [`hello`](./hello/) | 最小 Python 脚本运行示例 | Python 3 |
+| [`qiniu_api_test_script`](./qiniu_api_test_script/) | 七牛 Kodo HTTP API 测试脚本（上传、下载、RS、S3、批量） | Python 3.7+ 标准库 |
+| [`qiniu_api_test_script/java_sdk_demo`](./qiniu_api_test_script/java_sdk_demo/) | 七牛 Java SDK 对象上传、下载与资源管理 Demo | Java 8+ / Maven |
 
 ## 快速开始
 
@@ -36,6 +38,10 @@ kodoe-tools/
 ├── hello/                     # Python 示例工具
 │   ├── README.md
 │   └── hello.py
+├── qiniu_api_test_script/     # 七牛 Kodo HTTP API 与 Java SDK Demo
+│   ├── README.md
+│   ├── java_sdk_demo/
+│   └── qiniu_*.py
 └── README.md                  # 工具索引
 ```
 
