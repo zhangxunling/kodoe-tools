@@ -14,6 +14,10 @@
 | [`qiniu_api_test_script/java_sdk_demo`](./qiniu_api_test_script/java_sdk_demo/) | 七牛 Java SDK 对象上传、下载与资源管理 Demo | Java 8+ / Maven |
 | [`setup_lvm_mounts.sh`](./setup_lvm_mounts.sh) | 银河麒麟 V10 单机六块 SSD 的 LVM 与 XFS 挂载初始化脚本 | Bash / root |
 
+## 运维 SOP
+
+- [Nginx 五项安全漏洞临时缓解与回退](./sop/nginx-mitigation.md)：HTTP/2、HTTP/3、动态代理与邮件代理的变更前检查、单节点灰度、业务验收及回退步骤。
+
 ## 快速开始
 
 ```bash
@@ -43,6 +47,8 @@ kodoe-tools/
 │   ├── README.md
 │   ├── java_sdk_demo/
 │   └── qiniu_*.py
+├── sop/                       # 运维操作手册
+│   └── nginx-mitigation.md
 ├── setup_lvm_mounts.sh        # 银河麒麟 V10 LVM / XFS 挂载初始化脚本
 └── README.md                  # 工具索引
 ```
